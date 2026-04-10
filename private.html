@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Private Feedback | FM Build</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --charcoal: #1c1c1c; --charcoal-mid: #2a2a2a;
+      --gold: #b8954a; --gold-light: #d4af6a; --gold-pale: #f5eed8;
+      --cream: #f8f5ef; --white: #ffffff; --mid: #7a7a7a; --border: #e2ddd4;
+    }
+    body { font-family: 'Inter', sans-serif; background: var(--cream); color: var(--charcoal); min-height: 100vh; display: flex; flex-direction: column; }
+
+    nav { background: var(--charcoal); border-bottom: 1px solid rgba(184,149,74,0.2); padding: 0 2rem; height: 72px; display: flex; align-items: center; justify-content: space-between; }
+    .nav-logo { display: flex; align-items: center; gap: 0.65rem; text-decoration: none; }
+    .nav-logo-mark { width: 38px; height: 38px; background: var(--gold); display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 900; color: var(--charcoal); }
+    .nav-logo-text span:first-child { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; color: var(--white); display: block; }
+    .nav-logo-text span:last-child { font-size: 0.55rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
+    .back-link { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.5); text-decoration: none; font-weight: 600; transition: color 0.2s; }
+    .back-link:hover { color: var(--gold); }
+
+    main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; }
+
+    .wrap { width: 100%; max-width: 560px; animation: fadeUp 0.6s ease forwards; }
+    .sec-tag { display: inline-flex; align-items: center; gap: 0.55rem; margin-bottom: 0.7rem; }
+    .sec-tag-line { width: 22px; height: 1px; background: var(--gold); }
+    .sec-tag span { font-size: 0.6rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+    h1 { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem,5vw,2.6rem); font-weight: 900; color: var(--charcoal); line-height: 1.1; margin-bottom: 0.7rem; }
+    h1 em { color: var(--gold); font-style: italic; }
+    .page-sub { font-size: 0.88rem; color: var(--mid); line-height: 1.7; margin-bottom: 1.75rem; font-weight: 300; }
+
+    .rating-badge { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--charcoal); color: var(--white); padding: 0.5rem 1.1rem; font-size: 0.78rem; font-weight: 700; margin-bottom: 2rem; border-left: 3px solid var(--gold); font-family: 'Inter', sans-serif; }
+
+    .form-card { background: var(--white); padding: 2.5rem; box-shadow: 0 8px 40px rgba(0,0,0,0.07); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .fg { margin-bottom: 1.1rem; }
+    .fg label { display: block; font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 0.45rem; }
+    .fg input, .fg select, .fg textarea { width: 100%; background: var(--cream); border: 1px solid var(--border); color: var(--charcoal); padding: 0.78rem 0.9rem; font-family: 'Inter', sans-serif; font-size: 0.86rem; outline: none; transition: border-color 0.2s; appearance: none; }
+    .fg input:focus, .fg select:focus, .fg textarea:focus { border-color: var(--gold); }
+    .fg select option { background: var(--white); }
+    .fg textarea { resize: vertical; min-height: 110px; }
+    .form-submit { width: 100%; background: var(--charcoal); color: var(--white); border: none; padding: 1.05rem; font-family: 'Inter', sans-serif; font-weight: 700; font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; transition: background 0.2s, transform 0.2s; margin-top: 0.4rem; }
+    .form-submit:hover { background: var(--gold); color: var(--charcoal); transform: translateY(-1px); }
+    .form-submit:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    .privacy-note { margin-top: 1rem; font-size: 0.7rem; color: var(--mid); text-align: center; line-height: 1.55; font-weight: 300; }
+
+    /* SUCCESS */
+    .success-state { display: none; text-align: center; padding: 3.5rem 2rem; background: var(--white); box-shadow: 0 8px 40px rgba(0,0,0,0.07); animation: fadeUp 0.6s ease forwards; }
+    .success-mark { width: 64px; height: 64px; background: var(--gold); margin: 0 auto 1.5rem; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; }
+    .success-state h2 { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900; color: var(--charcoal); margin-bottom: 1rem; }
+    .success-state p { font-size: 0.9rem; color: var(--mid); line-height: 1.7; max-width: 380px; margin: 0 auto 2rem; font-weight: 300; }
+    .success-back { display: inline-block; background: var(--charcoal); color: var(--white); padding: 0.85rem 2rem; font-family: 'Inter', sans-serif; font-weight: 700; font-size: 0.76rem; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; transition: background 0.2s; }
+    .success-back:hover { background: var(--gold); color: var(--charcoal); }
+
+    footer { background: var(--charcoal); border-top: 1px solid rgba(184,149,74,0.2); padding: 1.2rem 2rem; text-align: center; }
+    footer p { font-size: 0.7rem; color: rgba(255,255,255,0.25); }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 560px) { .form-row { grid-template-columns: 1fr; } .form-card { padding: 1.5rem; } }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-mark">FM</div>
+      <div class="nav-logo-text"><span>FM Build</span><span>Building Your Dreams</span></div>
+    </a>
+    <a href="review.html" class="back-link">← Back</a>
+  </nav>
+
+  <main>
+    <div class="wrap" id="formWrap">
+      <div class="sec-tag"><div class="sec-tag-line"></div><span>Private Feedback</span></div>
+      <h1>We Want to <em>Hear From You</em></h1>
+      <p class="page-sub">Your feedback is confidential and goes directly to our team. We'll use it to improve — and we may reach out personally to follow up.</p>
+      <div class="rating-badge" id="ratingBadge">⭐ Rating selected</div>
+      <div class="form-card">
+        <form id="privateForm">
+          <input type="hidden" name="apiKey" value="sf_768da8d33927e7f4f241d0a6" />
+          <input type="hidden" name="rating" id="ratingHidden" value="" />
+          <input type="hidden" name="subject" value="Private Feedback – FM Build" />
+          <div class="form-row">
+            <div class="fg"><label>First Name *</label><input type="text" name="firstName" required placeholder="John" /></div>
+            <div class="fg"><label>Last Name</label><input type="text" name="lastName" placeholder="Smith" /></div>
+          </div>
+          <div class="fg"><label>Email Address *</label><input type="email" name="email" required placeholder="you@example.com" /></div>
+          <div class="fg"><label>Phone (optional)</label><input type="tel" name="phone" placeholder="021 000 0000" /></div>
+          <div class="fg">
+            <label>Service Used</label>
+            <select name="service">
+              <option value="" disabled selected>Select a service</option>
+              <option>New Build</option>
+              <option>Retaining Wall</option>
+              <option>Outdoor Area / Deck</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="fg"><label>Your Feedback *</label><textarea name="message" required placeholder="Please tell us what happened and how we can improve…"></textarea></div>
+          <button type="submit" class="form-submit" id="submitBtn">Submit Feedback</button>
+          <p class="privacy-note">🔒 This feedback is private and goes directly to our team. It will not be published publicly.</p>
+        </form>
+      </div>
+    </div>
+
+    <div class="success-state" id="successState">
+      <div class="success-mark">✓</div>
+      <h2>Thank You for Your Honesty</h2>
+      <p>We genuinely appreciate you taking the time to share this. A member of the FM Build team will review your feedback and may be in touch personally.</p>
+      <a href="index.html" class="success-back">← Back to Homepage</a>
+    </div>
+  </main>
+
+  <footer><p>&copy; 2026 FM Build. All rights reserved.</p></footer>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const rating = params.get('rating');
+    const ratingBadge = document.getElementById('ratingBadge');
+    const ratingHidden = document.getElementById('ratingHidden');
+    if (rating) {
+      ratingHidden.value = rating;
+      ratingBadge.textContent = '⭐'.repeat(parseInt(rating)) + ' ' + rating + ' star' + (rating !== '1' ? 's' : '') + ' selected';
+    }
+    const privateForm = document.getElementById('privateForm');
+    const formWrap = document.getElementById('formWrap');
+    const successState = document.getElementById('successState');
+    const submitBtn = document.getElementById('submitBtn');
+    privateForm.addEventListener('submit', async e => {
+      e.preventDefault();
+      submitBtn.textContent = 'Sending…'; submitBtn.disabled = true;
+      const body = {};
+      new FormData(privateForm).forEach((v, k) => body[k] = v);
+      try {
+        await fetch('https://api.staticforms.xyz/submit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+        formWrap.style.display = 'none'; successState.style.display = 'block';
+      } catch {
+        submitBtn.textContent = 'Submit Feedback'; submitBtn.disabled = false;
+        alert('Something went wrong — please try again.');
+      }
+    });
+  </script>
+</body>
+</html>
