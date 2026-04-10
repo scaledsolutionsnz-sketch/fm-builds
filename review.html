@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leave a Review | FM Build</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --charcoal: #1c1c1c; --charcoal-mid: #2a2a2a;
+      --gold: #b8954a; --gold-light: #d4af6a; --gold-pale: #f5eed8;
+      --cream: #f8f5ef; --white: #ffffff; --mid: #7a7a7a; --border: #e2ddd4;
+    }
+    body { font-family: 'Inter', sans-serif; background: var(--cream); color: var(--charcoal); min-height: 100vh; display: flex; flex-direction: column; }
+
+    nav { background: var(--charcoal); border-bottom: 1px solid rgba(184,149,74,0.2); padding: 0 2rem; height: 72px; display: flex; align-items: center; justify-content: space-between; }
+    .nav-logo { display: flex; align-items: center; gap: 0.65rem; text-decoration: none; }
+    .nav-logo-mark { width: 38px; height: 38px; background: var(--gold); display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 900; color: var(--charcoal); }
+    .nav-logo-text span:first-child { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; color: var(--white); display: block; }
+    .nav-logo-text span:last-child { font-size: 0.55rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
+    .back-link { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.5); text-decoration: none; font-weight: 600; transition: color 0.2s; }
+    .back-link:hover { color: var(--gold); }
+
+    main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; }
+
+    .review-box {
+      background: var(--white); max-width: 500px; width: 100%;
+      padding: 3.5rem 3rem; text-align: center;
+      box-shadow: 0 16px 60px rgba(0,0,0,0.08);
+      animation: fadeUp 0.6s ease forwards;
+    }
+    .review-mark { width: 56px; height: 56px; background: var(--gold); margin: 0 auto 2rem; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 900; color: var(--charcoal); }
+    .rev-tag { display: inline-flex; align-items: center; gap: 0.55rem; margin-bottom: 1rem; }
+    .rev-tag-line { width: 22px; height: 1px; background: var(--gold); }
+    .rev-tag span { font-size: 0.6rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+    h1 { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 6vw, 2.6rem); font-weight: 900; color: var(--charcoal); margin-bottom: 0.75rem; line-height: 1.1; }
+    h1 em { color: var(--gold); font-style: italic; }
+    .rev-sub { font-size: 0.88rem; color: var(--mid); line-height: 1.7; margin-bottom: 2.5rem; font-weight: 300; }
+    .stars-label { font-size: 0.6rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--mid); font-weight: 600; margin-bottom: 1.25rem; }
+    .stars-row { display: flex; justify-content: center; gap: 0.55rem; margin-bottom: 1.5rem; }
+    .star-btn { font-size: 2.8rem; background: none; border: none; cursor: pointer; line-height: 1; padding: 0.2rem; transition: transform 0.2s, filter 0.2s; filter: grayscale(1) opacity(0.22); }
+    .star-btn:hover, .star-btn.hovered { filter: none; transform: scale(1.18); }
+    .star-btn.selected { filter: none; }
+    .rating-label { font-family: 'Playfair Display', serif; font-size: 0.95rem; font-style: italic; color: var(--charcoal-mid); min-height: 1.4rem; margin-bottom: 2rem; }
+    .proceed-btn { width: 100%; background: var(--charcoal); color: var(--white); border: none; padding: 1.05rem; font-family: 'Inter', sans-serif; font-weight: 700; font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; transition: background 0.2s, transform 0.2s, opacity 0.2s; opacity: 0.3; pointer-events: none; }
+    .proceed-btn.active { opacity: 1; pointer-events: all; }
+    .proceed-btn.active:hover { background: var(--gold); color: var(--charcoal); transform: translateY(-1px); }
+    .rev-note { margin-top: 1.5rem; font-size: 0.7rem; color: var(--mid); line-height: 1.6; font-weight: 300; }
+
+    footer { background: var(--charcoal); border-top: 1px solid rgba(184,149,74,0.2); padding: 1.2rem 2rem; text-align: center; }
+    footer p { font-size: 0.7rem; color: rgba(255,255,255,0.25); }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-mark">FM</div>
+      <div class="nav-logo-text"><span>FM Build</span><span>Building Your Dreams</span></div>
+    </a>
+    <a href="index.html" class="back-link">← Back to Site</a>
+  </nav>
+
+  <main>
+    <div class="review-box">
+      <div class="review-mark">FM</div>
+      <div class="rev-tag"><div class="rev-tag-line"></div><span>Your Feedback</span><div class="rev-tag-line"></div></div>
+      <h1>How Did We <em>Do?</em></h1>
+      <p class="rev-sub">We'd love to hear about your experience with FM Build. Your feedback helps us improve and helps other Kiwis find a builder they can trust.</p>
+      <div class="stars-label">Select your rating</div>
+      <div class="stars-row" id="starsRow">
+        <button class="star-btn" data-rating="1" aria-label="1 star">⭐</button>
+        <button class="star-btn" data-rating="2" aria-label="2 stars">⭐</button>
+        <button class="star-btn" data-rating="3" aria-label="3 stars">⭐</button>
+        <button class="star-btn" data-rating="4" aria-label="4 stars">⭐</button>
+        <button class="star-btn" data-rating="5" aria-label="5 stars">⭐</button>
+      </div>
+      <div class="rating-label" id="ratingLabel">&nbsp;</div>
+      <button class="proceed-btn" id="proceedBtn">Continue</button>
+      <p class="rev-note">⭐⭐⭐⭐⭐ Happy clients are directed to Google to share publicly.<br/>Lower ratings go directly to our team so we can follow up personally.</p>
+    </div>
+  </main>
+
+  <footer><p>&copy; 2026 FM Build. All rights reserved.</p></footer>
+
+  <script>
+    const GOOGLE_REVIEW_URL = 'YOUR_GOOGLE_REVIEW_LINK';
+    const labels = {
+      1: "We're sorry to hear that — we'd love the chance to make it right.",
+      2: "We appreciate your honesty — please let us know what happened.",
+      3: "Thanks for the feedback — we'd love to hear how we can improve.",
+      4: "Great to hear! Would you mind sharing that on Google?",
+      5: "That's wonderful — we'd love it if you left us a Google review!"
+    };
+    let selectedRating = 0;
+    const stars = document.querySelectorAll('.star-btn');
+    const ratingLabel = document.getElementById('ratingLabel');
+    const proceedBtn = document.getElementById('proceedBtn');
+    stars.forEach(star => {
+      star.addEventListener('mouseenter', () => {
+        const r = parseInt(star.dataset.rating);
+        stars.forEach(s => s.classList.toggle('hovered', parseInt(s.dataset.rating) <= r));
+      });
+      star.addEventListener('mouseleave', () => stars.forEach(s => s.classList.remove('hovered')));
+      star.addEventListener('click', () => {
+        selectedRating = parseInt(star.dataset.rating);
+        stars.forEach(s => s.classList.toggle('selected', parseInt(s.dataset.rating) <= selectedRating));
+        ratingLabel.textContent = labels[selectedRating];
+        proceedBtn.classList.add('active');
+        proceedBtn.textContent = selectedRating >= 4 ? 'Leave a Google Review →' : 'Share Private Feedback →';
+      });
+    });
+    proceedBtn.addEventListener('click', () => {
+      if (!selectedRating) return;
+      if (selectedRating >= 4) window.open(GOOGLE_REVIEW_URL, '_blank');
+      else window.location.href = `private.html?rating=${selectedRating}`;
+    });
+  </script>
+</body>
+</html>
