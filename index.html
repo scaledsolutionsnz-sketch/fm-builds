@@ -1,1 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FM Build | Building Your Dreams</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --charcoal:    #1c1c1c;
+      --charcoal-mid:#2a2a2a;
+      --charcoal-lt: #333333;
+      --gold:        #b8954a;
+      --gold-light:  #d4af6a;
+      --gold-pale:   #f5eed8;
+      --cream:       #f8f5ef;
+      --white:       #ffffff;
+      --mid:         #7a7a7a;
+      --light:       #ebebeb;
+      --border:      #e2ddd4;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--white); color: var(--charcoal); overflow-x: hidden; }
 
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(28,28,28,0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(184,149,74,0.2);
+    }
+    .nav-inner {
+      max-width: 1200px; margin: 0 auto; padding: 0 2rem;
+      height: 76px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 0.75rem; text-decoration: none;
+    }
+    .nav-logo-mark {
+      width: 44px; height: 44px;
+      background: var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; font-weight: 900;
+      color: var(--charcoal);
+      letter-spacing: -0.02em;
+    }
+    .nav-logo-text { display: flex; flex-direction: column; line-height: 1.1; }
+    .nav-logo-text span:first-child {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem; font-weight: 700;
+      color: var(--white); letter-spacing: 0.02em;
+    }
+    .nav-logo-text span:last-child {
+      font-size: 0.58rem; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--gold); font-weight: 500;
+    }
+    .nav-links { display: flex; align-items: center; gap: 0; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,0.75); text-decoration: none;
+      font-size: 0.76rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 0.5rem 1rem; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold-light); }
+    .nav-cta {
+      background: var(--gold); color: var(--charcoal) !important;
+      font-weight: 700 !important; padding: 0.55rem 1.3rem !important;
+      transition: background 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--gold-light) !important; }
+    .hamburger { display: none; cursor: pointer; flex-direction: column; gap: 5px; }
+    .hamburger span { display: block; width: 24px; height: 1.5px; background: var(--white); }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh; display: flex; align-items: center;
+      position: relative; overflow: hidden;
+      background: var(--charcoal);
+    }
+    .hero-img {
+      position: absolute; inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1800&q=80');
+      background-size: cover; background-position: center;
+      opacity: 0.25;
+    }
+    .hero-grad {
+      position: absolute; inset: 0;
+      background: linear-gradient(110deg, rgba(28,28,28,0.98) 40%, rgba(28,28,28,0.6) 100%);
+    }
+    /* diagonal gold accent line */
+    .hero-line {
+      position: absolute; top: 0; right: 18%; width: 1px; height: 100%;
+      background: linear-gradient(to bottom, transparent, rgba(184,149,74,0.4), transparent);
+    }
+    .hero-content {
+      position: relative; max-width: 1200px; margin: 0 auto;
+      padding: 9rem 2rem 6rem; width: 100%;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.75rem; margin-bottom: 2rem;
+      opacity: 0; animation: fadeUp 0.8s 0.2s forwards;
+    }
+    .hero-badge-line { width: 36px; height: 1px; background: var(--gold); }
+    .hero-badge span {
+      font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase;
+      color: var(--gold); font-weight: 600;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 8vw, 7rem);
+      font-weight: 900; line-height: 0.95;
+      color: var(--white);
+      opacity: 0; animation: fadeUp 0.8s 0.4s forwards;
+    }
+    .hero h1 em { color: var(--gold); font-style: italic; display: block; }
+    .hero-sub {
+      font-size: clamp(0.95rem, 2vw, 1.1rem);
+      color: rgba(255,255,255,0.6);
+      max-width: 500px; line-height: 1.75;
+      margin-top: 1.75rem; font-weight: 300;
+      opacity: 0; animation: fadeUp 0.8s 0.6s forwards;
+    }
+    .hero-btns {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      margin-top: 2.5rem;
+      opacity: 0; animation: fadeUp 0.8s 0.8s forwards;
+    }
+    .btn-gold {
+      background: var(--gold); color: var(--charcoal);
+      padding: 1rem 2.2rem; font-weight: 700;
+      font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase;
+      text-decoration: none; border: none; cursor: pointer;
+      transition: background 0.2s, transform 0.2s; display: inline-block;
+    }
+    .btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); }
+    .btn-ghost {
+      background: transparent; color: var(--white);
+      padding: 1rem 2.2rem; font-weight: 600;
+      font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase;
+      text-decoration: none; border: 1px solid rgba(255,255,255,0.28); cursor: pointer;
+      transition: border-color 0.2s; display: inline-block;
+    }
+    .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+    /* hero bottom strip */
+    .hero-strip {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: rgba(255,255,255,0.04);
+      border-top: 1px solid rgba(184,149,74,0.15);
+    }
+    .hero-strip-inner {
+      max-width: 1200px; margin: 0 auto;
+      padding: 0 2rem;
+      display: flex; justify-content: space-around;
+    }
+    .hstat { text-align: center; padding: 1.5rem 1rem; border-right: 1px solid rgba(255,255,255,0.05); flex: 1; }
+    .hstat:last-child { border-right: none; }
+    .hstat-num { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 900; color: var(--gold); line-height: 1; }
+    .hstat-label { font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-top: 0.3rem; }
+
+    /* ─── MARQUEE STRIP ─── */
+    .marquee-bar {
+      background: var(--gold); overflow: hidden;
+      padding: 0.75rem 0;
+    }
+    .marquee-track {
+      display: flex; gap: 3rem;
+      animation: marquee 18s linear infinite;
+      white-space: nowrap;
+    }
+    .marquee-track span {
+      font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--charcoal); font-weight: 700; flex-shrink: 0;
+    }
+    .marquee-dot { color: var(--charcoal-lt); }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* ─── SHARED ─── */
+    .sec-tag { display: inline-flex; align-items: center; gap: 0.6rem; margin-bottom: 0.75rem; }
+    .sec-tag-line { width: 28px; height: 1px; background: var(--gold); }
+    .sec-tag span { font-size: 0.62rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+    h2 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 900; color: var(--charcoal); line-height: 1.1; }
+    h2 em { color: var(--gold); font-style: italic; }
+    .sec-desc { color: var(--mid); line-height: 1.8; font-size: 0.92rem; font-weight: 300; }
+
+    /* ─── SERVICES ─── */
+    #services { padding: 6rem 2rem; background: var(--cream); }
+    .services-inner { max-width: 1200px; margin: 0 auto; }
+    .services-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; margin-bottom: 4rem; flex-wrap: wrap; }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px; background: var(--border); }
+    .scard {
+      background: var(--white); position: relative; overflow: hidden;
+      transition: transform 0.4s;
+    }
+    .scard:hover { transform: translateY(-6px); z-index: 2; box-shadow: 0 20px 60px rgba(0,0,0,0.12); }
+    .scard-img { width: 100%; height: 300px; object-fit: cover; display: block; transition: transform 0.5s; }
+    .scard:hover .scard-img { transform: scale(1.04); }
+    .scard-body { padding: 2rem; }
+    .scard-num { font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); font-weight: 700; margin-bottom: 0.5rem; }
+    .scard-name { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; color: var(--charcoal); margin-bottom: 0.75rem; }
+    .scard-desc { font-size: 0.84rem; color: var(--mid); line-height: 1.7; font-weight: 300; }
+    .scard-link { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 1.25rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); text-decoration: none; transition: gap 0.2s; }
+    .scard-link:hover { gap: 0.75rem; }
+
+    /* ─── ABOUT ─── */
+    #about { padding: 6rem 2rem; background: var(--white); }
+    .about-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+    .about-imgs { position: relative; }
+    .about-main-img { width: 100%; height: 520px; object-fit: cover; display: block; }
+    .about-sub-img {
+      position: absolute; bottom: -2.5rem; right: -2.5rem;
+      width: 52%; height: 260px; object-fit: cover; display: block;
+      border: 6px solid var(--white);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.14);
+    }
+    .about-badge {
+      position: absolute; top: 2rem; left: -1.5rem;
+      background: var(--gold); padding: 1.25rem 1.5rem;
+      text-align: center; box-shadow: 0 8px 24px rgba(184,149,74,0.35);
+    }
+    .about-badge-num { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900; color: var(--charcoal); line-height: 1; }
+    .about-badge-label { font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--charcoal-lt); margin-top: 0.2rem; font-weight: 600; }
+    .about-content { padding-bottom: 2.5rem; }
+    .about-content h2 { margin-bottom: 1.5rem; }
+    .about-lead { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-style: italic; color: var(--gold); margin-bottom: 1.5rem; line-height: 1.6; }
+    .about-body { color: var(--mid); line-height: 1.85; font-size: 0.9rem; font-weight: 300; margin-bottom: 1rem; }
+    .about-values { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+    .aval { display: flex; align-items: flex-start; gap: 0.75rem; padding: 1rem; background: var(--cream); border-left: 2px solid var(--gold); }
+    .aval-icon { font-size: 1.1rem; flex-shrink: 0; }
+    .aval-text strong { display: block; font-size: 0.78rem; font-weight: 700; color: var(--charcoal); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.2rem; }
+    .aval-text p { font-size: 0.78rem; color: var(--mid); line-height: 1.5; font-weight: 300; }
+
+    /* ─── GALLERY ─── */
+    #gallery { background: var(--charcoal); padding: 4rem 0 0; }
+    .gallery-header { max-width: 1200px; margin: 0 auto; padding: 0 2rem 2.5rem; display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+    .gallery-header h2 { color: var(--white); }
+    .gallery-header .sec-tag span { color: rgba(184,149,74,0.8); }
+    .gallery-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 300px 220px; gap: 3px; }
+    .gcell { position: relative; overflow: hidden; background: var(--charcoal-mid); }
+    .gcell.tall { grid-row: 1/3; }
+    .gcell img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.55s; }
+    .gcell:hover img { transform: scale(1.06); }
+    .gcell-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(28,28,28,0.7) 0%, transparent 50%); opacity: 0; transition: opacity 0.3s; }
+    .gcell:hover .gcell-overlay { opacity: 1; }
+    .gcell-label { position: absolute; bottom: 1.25rem; left: 1.25rem; font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--white); font-weight: 600; opacity: 0; transition: opacity 0.3s; }
+    .gcell:hover .gcell-label { opacity: 1; }
+
+    /* ─── REVIEWS ─── */
+    #reviews { padding: 6rem 2rem; background: var(--cream); }
+    .reviews-inner { max-width: 1200px; margin: 0 auto; }
+    .reviews-top { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 3rem; gap: 2rem; flex-wrap: wrap; }
+    .rating-wrap { display: flex; align-items: center; gap: 1.25rem; }
+    .rating-big { font-family: 'Playfair Display', serif; font-size: 4rem; font-weight: 900; color: var(--charcoal); line-height: 1; }
+    .rating-stars { font-size: 1.1rem; letter-spacing: 2px; }
+    .rating-count { font-size: 0.7rem; color: var(--mid); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 0.2rem; }
+    .btn-outline-dark {
+      display: inline-block; background: transparent; color: var(--charcoal);
+      padding: 0.8rem 2rem; font-weight: 700; font-size: 0.75rem; letter-spacing: 0.12em;
+      text-transform: uppercase; text-decoration: none; border: 1.5px solid var(--charcoal);
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn-outline-dark:hover { background: var(--charcoal); color: var(--white); }
+    .reviews-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
+    .rcard {
+      background: var(--white); padding: 2.25rem; position: relative;
+      border-bottom: 2px solid transparent;
+      transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+    }
+    .rcard:hover { border-color: var(--gold); transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.07); }
+    .rcard-quote { font-family: 'Playfair Display', serif; font-size: 3.5rem; color: var(--gold-pale); line-height: 1; margin-bottom: 0.5rem; }
+    .rcard-stars { font-size: 0.85rem; letter-spacing: 2px; margin-bottom: 0.9rem; }
+    .rcard-text { font-size: 0.88rem; color: var(--charcoal-lt); line-height: 1.75; font-style: italic; font-family: 'Playfair Display', serif; margin-bottom: 1.5rem; }
+    .rcard-author { display: flex; align-items: center; gap: 0.75rem; }
+    .rcard-av { width: 38px; height: 38px; border-radius: 50%; background: var(--gold); font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; color: var(--charcoal); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .rcard-name { font-weight: 700; font-size: 0.82rem; color: var(--charcoal); }
+    .rcard-sub { font-size: 0.7rem; color: var(--mid); }
+
+    /* ─── CONTACT ─── */
+    #contact { padding: 6rem 2rem; background: var(--charcoal); }
+    .contact-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.3fr; gap: 5rem; align-items: start; }
+    .contact-left h2 { color: var(--white); margin-bottom: 1.5rem; }
+    .contact-desc { color: rgba(255,255,255,0.55); line-height: 1.8; font-size: 0.9rem; font-weight: 300; margin-bottom: 2.5rem; }
+    .contact-img { width: 100%; height: 220px; object-fit: cover; display: block; margin-bottom: 2.5rem; }
+    .cdetails { display: flex; flex-direction: column; gap: 1.25rem; }
+    .cdetail { display: flex; align-items: flex-start; gap: 1rem; }
+    .cdetail-icon { width: 40px; height: 40px; background: rgba(184,149,74,0.15); border: 1px solid rgba(184,149,74,0.3); display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+    .cdetail-text strong { display: block; font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.15rem; font-weight: 600; }
+    .cdetail-text span { font-size: 0.88rem; color: rgba(255,255,255,0.75); }
+    .cdetail-text a { color: rgba(255,255,255,0.75); text-decoration: none; transition: color 0.2s; }
+    .cdetail-text a:hover { color: var(--gold-light); }
+    /* form */
+    .cform { background: var(--white); padding: 2.5rem; }
+    .cform h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; color: var(--charcoal); margin-bottom: 2rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .fg { margin-bottom: 1.1rem; }
+    .fg label { display: block; font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 0.45rem; }
+    .fg input, .fg select, .fg textarea { width: 100%; background: var(--cream); border: 1px solid var(--border); color: var(--charcoal); padding: 0.8rem 1rem; font-family: 'Inter', sans-serif; font-size: 0.88rem; outline: none; transition: border-color 0.2s; appearance: none; }
+    .fg input:focus, .fg select:focus, .fg textarea:focus { border-color: var(--gold); }
+    .fg select option { background: var(--white); }
+    .fg textarea { resize: vertical; min-height: 100px; }
+    .form-submit { width: 100%; background: var(--charcoal); color: var(--white); border: none; padding: 1.05rem; font-family: 'Inter', sans-serif; font-weight: 700; font-size: 0.78rem; letter-spacing: 0.15em; text-transform: uppercase; cursor: pointer; transition: background 0.2s, transform 0.2s; margin-top: 0.4rem; }
+    .form-submit:hover { background: var(--gold); color: var(--charcoal); transform: translateY(-1px); }
+    .form-submit:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    .form-success { display: none; background: var(--gold-pale); border: 1px solid var(--gold); padding: 2rem; text-align: center; }
+    .form-success p { color: var(--charcoal); font-family: 'Playfair Display', serif; font-size: 1.1rem; font-style: italic; }
+
+    /* ─── FOOTER ─── */
+    footer { background: #111; border-top: 1px solid rgba(184,149,74,0.2); }
+    .footer-main { max-width: 1200px; margin: 0 auto; padding: 3.5rem 2rem; display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 3rem; }
+    .footer-brand { }
+    .footer-logo-wrap { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
+    .footer-logo-mark { width: 40px; height: 40px; background: var(--gold); display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 900; color: var(--charcoal); }
+    .footer-logo-text span:first-child { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--white); display: block; }
+    .footer-logo-text span:last-child { font-size: 0.55rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); }
+    .footer-desc { font-size: 0.8rem; color: rgba(255,255,255,0.38); line-height: 1.7; font-weight: 300; }
+    .fcol h4 { font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 1.2rem; }
+    .fcol ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .fcol ul a { font-size: 0.8rem; color: rgba(255,255,255,0.4); text-decoration: none; transition: color 0.2s; }
+    .fcol ul a:hover { color: var(--white); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.06); padding: 1.2rem 2rem; }
+    .footer-bottom-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    .footer-bottom p { font-size: 0.7rem; color: rgba(255,255,255,0.25); }
+    .footer-bottom a { color: rgba(255,255,255,0.25); text-decoration: none; transition: color 0.2s; }
+    .footer-bottom a:hover { color: var(--gold); }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.65s, transform 0.65s; }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-delay { transition-delay: 0.15s; }
+
+    /* ─── MOBILE MENU ─── */
+    .mob-menu { display: none; position: fixed; inset: 0; background: var(--charcoal); z-index: 99; flex-direction: column; align-items: center; justify-content: center; gap: 2.5rem; }
+    .mob-menu.open { display: flex; }
+    .mob-menu a { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 700; color: var(--white); text-decoration: none; transition: color 0.2s; }
+    .mob-menu a:hover { color: var(--gold); }
+    .mob-close { position: absolute; top: 1.5rem; right: 2rem; background: none; border: none; color: var(--white); font-size: 1.8rem; cursor: pointer; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1024px) { .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3,220px); } .gcell.tall { grid-row: auto; } }
+    @media (max-width: 900px) {
+      .nav-links { display: none; } .hamburger { display: flex; }
+      .about-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .about-sub-img { display: none; }
+      .about-badge { display: none; }
+      .services-grid { grid-template-columns: 1fr; }
+      .reviews-grid { grid-template-columns: 1fr; }
+      .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-main { grid-template-columns: 1fr; gap: 2rem; }
+      .hero-strip { display: none; }
+      .about-values { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gcell { height: 200px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="nav-logo-mark">FM</div>
+        <div class="nav-logo-text">
+          <span>FM Build</span>
+          <span>Building Your Dreams</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="review.html" class="nav-cta">Leave a Review</a></li>
+      </ul>
+      <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+    </div>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mob-menu" id="mobMenu">
+    <button class="mob-close" id="mobClose">✕</button>
+    <a href="#services" onclick="closeMob()">Services</a>
+    <a href="#about" onclick="closeMob()">About</a>
+    <a href="#gallery" onclick="closeMob()">Gallery</a>
+    <a href="#reviews" onclick="closeMob()">Reviews</a>
+    <a href="#contact" onclick="closeMob()">Contact</a>
+    <a href="review.html">Leave a Review</a>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-img"></div>
+    <div class="hero-grad"></div>
+    <div class="hero-line"></div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <div class="hero-badge-line"></div>
+        <span>New Zealand Builder</span>
+      </div>
+      <h1>Building<br/><em>Your Dreams</em></h1>
+      <p class="hero-sub">FM Build specialises in new homes, retaining walls and outdoor living spaces. Quality craftsmanship, clear communication, and results that last.</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-gold">Get a Free Quote</a>
+        <a href="#services" class="btn-ghost">Our Services</a>
+      </div>
+    </div>
+    <div class="hero-strip">
+      <div class="hero-strip-inner">
+        <div class="hstat"><div class="hstat-num">100%</div><div class="hstat-label">Quality Guaranteed</div></div>
+        <div class="hstat"><div class="hstat-num">3</div><div class="hstat-label">Core Services</div></div>
+        <div class="hstat"><div class="hstat-num">24/7</div><div class="hstat-label">Client Communication</div></div>
+        <div class="hstat"><div class="hstat-num">NZ</div><div class="hstat-label">Owned &amp; Operated</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-bar">
+    <div class="marquee-track">
+      <span>New Builds</span><span class="marquee-dot">◆</span>
+      <span>Retaining Walls</span><span class="marquee-dot">◆</span>
+      <span>Outdoor Living</span><span class="marquee-dot">◆</span>
+      <span>Quality Craftsmanship</span><span class="marquee-dot">◆</span>
+      <span>Free Quotes</span><span class="marquee-dot">◆</span>
+      <span>New Builds</span><span class="marquee-dot">◆</span>
+      <span>Retaining Walls</span><span class="marquee-dot">◆</span>
+      <span>Outdoor Living</span><span class="marquee-dot">◆</span>
+      <span>Quality Craftsmanship</span><span class="marquee-dot">◆</span>
+      <span>Free Quotes</span><span class="marquee-dot">◆</span>
+      <span>New Builds</span><span class="marquee-dot">◆</span>
+      <span>Retaining Walls</span><span class="marquee-dot">◆</span>
+      <span>Outdoor Living</span><span class="marquee-dot">◆</span>
+      <span>Quality Craftsmanship</span><span class="marquee-dot">◆</span>
+      <span>Free Quotes</span><span class="marquee-dot">◆</span>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="services-inner">
+      <div class="services-head reveal">
+        <div>
+          <div class="sec-tag"><div class="sec-tag-line"></div><span>What We Build</span></div>
+          <h2>Our <em>Services</em></h2>
+        </div>
+        <p class="sec-desc" style="max-width:380px;">Every project is approached with attention to detail, quality materials, and a commitment to delivering work that exceeds expectations.</p>
+      </div>
+      <div class="services-grid">
+        <!-- Retaining Walls -->
+        <div class="scard reveal">
+          <img class="scard-img" src="https://images.unsplash.com/photo-1590736704728-f4730bb30770?w=800&q=80" alt="Retaining walls construction" />
+          <div class="scard-body">
+            <div class="scard-num">01 — Service</div>
+            <div class="scard-name">Retaining Walls</div>
+            <p class="scard-desc">Structural and decorative retaining walls built to last. We work with timber, concrete and block systems — designed and constructed to meet NZ building standards and suit your site.</p>
+            <a href="#contact" class="scard-link">Enquire Now →</a>
+          </div>
+        </div>
+        <!-- New Builds -->
+        <div class="scard reveal reveal-delay">
+          <img class="scard-img" src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&q=80" alt="New home builds NZ" />
+          <div class="scard-body">
+            <div class="scard-num">02 — Service</div>
+            <div class="scard-name">New Builds</div>
+            <p class="scard-desc">From the foundations up — FM Build manages new home construction with precision and care. We guide you through every step of the process from planning through to completion.</p>
+            <a href="#contact" class="scard-link">Enquire Now →</a>
+          </div>
+        </div>
+        <!-- Outdoor Areas -->
+        <div class="scard reveal reveal-delay">
+          <img class="scard-img" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80" alt="Outdoor living areas decks" />
+          <div class="scard-body">
+            <div class="scard-num">03 — Service</div>
+            <div class="scard-name">Outdoor Areas</div>
+            <p class="scard-desc">Decks, patios, pergolas, outdoor entertaining spaces — we bring your outdoor vision to life with quality materials and craftsmanship that enhances your home and lifestyle.</p>
+            <a href="#contact" class="scard-link">Enquire Now →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-inner">
+      <div class="about-imgs reveal">
+        <img class="about-main-img" src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=900&q=80" alt="FM Build team at work" />
+        <img class="about-sub-img" src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=600&q=80" alt="FM Build construction detail" />
+        <div class="about-badge">
+          <div class="about-badge-num">FM</div>
+          <div class="about-badge-label">Build</div>
+        </div>
+      </div>
+      <div class="about-content reveal">
+        <div class="sec-tag"><div class="sec-tag-line"></div><span>About Us</span></div>
+        <h2>Your Dreams,<br/><em>Our Craft</em></h2>
+        <p class="about-lead">"We're committed to delivering results that stand the test of time — on every project, every time."</p>
+        <p class="about-body">FM Build is a New Zealand-based building company dedicated to quality construction across new builds, retaining walls and outdoor living areas. We take pride in our craft and in the long-lasting relationships we build with our clients.</p>
+        <p class="about-body">Whether you're planning a new home, need structural earthwork support, or want to transform your outdoor space — our team brings the skills, experience, and commitment to get it done right. Follow us on social media for regular project updates.</p>
+        <div class="about-values">
+          <div class="aval">
+            <div class="aval-icon">🏗</div>
+            <div class="aval-text"><strong>Quality First</strong><p>Premium materials and skilled tradespeople on every job.</p></div>
+          </div>
+          <div class="aval">
+            <div class="aval-icon">💬</div>
+            <div class="aval-text"><strong>Clear Communication</strong><p>We keep you informed from quote through to completion.</p></div>
+          </div>
+          <div class="aval">
+            <div class="aval-icon">📋</div>
+            <div class="aval-text"><strong>On Time, On Budget</strong><p>Reliable delivery with no surprise costs.</p></div>
+          </div>
+          <div class="aval">
+            <div class="aval-icon">🇳🇿</div>
+            <div class="aval-text"><strong>NZ Owned</strong><p>Locally operated, proudly Kiwi.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <div class="gallery-header reveal">
+      <div>
+        <div class="sec-tag"><div class="sec-tag-line"></div><span style="color:rgba(184,149,74,0.7);">Our Work</span></div>
+        <h2 style="color:var(--white);">Project <em>Gallery</em></h2>
+      </div>
+      <p style="color:rgba(255,255,255,0.45);font-size:0.82rem;max-width:280px;line-height:1.6;font-weight:300;">Follow us on social media for the latest project updates and behind-the-scenes content.</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="gcell tall">
+        <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=900&q=80" alt="FM Build new home construction" />
+        <div class="gcell-overlay"></div>
+        <div class="gcell-label">New Build</div>
+      </div>
+      <div class="gcell">
+        <img src="https://images.unsplash.com/photo-1590736704728-f4730bb30770?w=700&q=80" alt="Retaining wall project" />
+        <div class="gcell-overlay"></div>
+        <div class="gcell-label">Retaining Wall</div>
+      </div>
+      <div class="gcell">
+        <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=700&q=80" alt="Outdoor living area" />
+        <div class="gcell-overlay"></div>
+        <div class="gcell-label">Outdoor Area</div>
+      </div>
+      <div class="gcell">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&q=80" alt="Deck construction" />
+        <div class="gcell-overlay"></div>
+        <div class="gcell-label">Deck Build</div>
+      </div>
+      <div class="gcell">
+        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=700&q=80" alt="Quality home construction" />
+        <div class="gcell-overlay"></div>
+        <div class="gcell-label">New Build</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews">
+    <div class="reviews-inner">
+      <div class="reviews-top reveal">
+        <div>
+          <div class="sec-tag"><div class="sec-tag-line"></div><span>Google Reviews</span></div>
+          <h2>What Our <em>Clients Say</em></h2>
+        </div>
+        <div style="display:flex;align-items:center;gap:2rem;flex-wrap:wrap;">
+          <div class="rating-wrap">
+            <div class="rating-big">5.0</div>
+            <div>
+              <div class="rating-stars">⭐⭐⭐⭐⭐</div>
+              <div class="rating-count">Google Reviews</div>
+            </div>
+          </div>
+          <a href="review.html" class="btn-outline-dark">Leave a Review</a>
+        </div>
+      </div>
+      <div class="reviews-grid">
+        <div class="rcard reveal">
+          <div class="rcard-quote">"</div>
+          <div class="rcard-stars">⭐⭐⭐⭐⭐</div>
+          <p class="rcard-text">FM Build did an incredible job on our retaining wall and outdoor area. The team was professional, tidy and communicated clearly throughout. Couldn't be happier with the result.</p>
+          <div class="rcard-author">
+            <div class="rcard-av">S</div>
+            <div><div class="rcard-name">Sarah K.</div><div class="rcard-sub">Google Review</div></div>
+          </div>
+        </div>
+        <div class="rcard reveal">
+          <div class="rcard-quote">"</div>
+          <div class="rcard-stars">⭐⭐⭐⭐⭐</div>
+          <p class="rcard-text">We used FM Build for our new home and the experience was fantastic from start to finish. They kept us informed at every step and the quality of the work is outstanding.</p>
+          <div class="rcard-author">
+            <div class="rcard-av">M</div>
+            <div><div class="rcard-name">Mike &amp; Jo T.</div><div class="rcard-sub">Google Review</div></div>
+          </div>
+        </div>
+        <div class="rcard reveal">
+          <div class="rcard-quote">"</div>
+          <div class="rcard-stars">⭐⭐⭐⭐⭐</div>
+          <p class="rcard-text">Highly recommend FM Build. Our deck and outdoor area looks absolutely amazing. They listened to exactly what we wanted and delivered something better than we imagined.</p>
+          <div class="rcard-author">
+            <div class="rcard-av">R</div>
+            <div><div class="rcard-name">Rachel W.</div><div class="rcard-sub">Google Review</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-inner">
+      <div class="contact-left reveal">
+        <div class="sec-tag"><div class="sec-tag-line"></div><span>Get in Touch</span></div>
+        <h2 style="color:var(--white);">Let's Build<br/><em>Something Great</em></h2>
+        <p class="contact-desc">Got a project in mind? Drop us a message and we'll get back to you with a free, no-obligation quote. Big or small — we'd love to hear from you.</p>
+        <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&q=80" alt="FM Build team" class="contact-img" />
+        <div class="cdetails">
+          <div class="cdetail">
+            <div class="cdetail-icon">🌐</div>
+            <div class="cdetail-text"><strong>Website</strong><a href="https://fmbuild.co.nz" target="_blank"><span>fmbuild.co.nz</span></a></div>
+          </div>
+          <div class="cdetail">
+            <div class="cdetail-icon">📱</div>
+            <div class="cdetail-text"><strong>Social</strong><span>Follow us for project updates</span></div>
+          </div>
+          <div class="cdetail">
+            <div class="cdetail-icon">📍</div>
+            <div class="cdetail-text"><strong>Location</strong><span>New Zealand</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="cform reveal">
+        <h3>Request a Free Quote</h3>
+        <div id="formInner">
+          <form id="contactForm">
+            <input type="hidden" name="apiKey" value="sf_768da8d33927e7f4f241d0a6" />
+            <div class="form-row">
+              <div class="fg"><label>First Name *</label><input type="text" name="firstName" required placeholder="John" /></div>
+              <div class="fg"><label>Last Name *</label><input type="text" name="lastName" required placeholder="Smith" /></div>
+            </div>
+            <div class="form-row">
+              <div class="fg"><label>Phone</label><input type="tel" name="phone" placeholder="021 000 0000" /></div>
+              <div class="fg"><label>Email *</label><input type="email" name="email" required placeholder="you@example.com" /></div>
+            </div>
+            <div class="fg">
+              <label>Service Required *</label>
+              <select name="service" required>
+                <option value="" disabled selected>Select a service</option>
+                <option>New Build</option>
+                <option>Retaining Wall</option>
+                <option>Outdoor Area / Deck</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="fg">
+              <label>Project Location</label>
+              <input type="text" name="location" placeholder="e.g. Christchurch, Rolleston…" />
+            </div>
+            <div class="fg">
+              <label>Project Budget Range</label>
+              <select name="budget">
+                <option value="" disabled selected>Approximate budget</option>
+                <option>Under $20,000</option>
+                <option>$20,000 – $50,000</option>
+                <option>$50,000 – $150,000</option>
+                <option>$150,000 – $500,000</option>
+                <option>$500,000+</option>
+                <option>Not sure yet</option>
+              </select>
+            </div>
+            <div class="fg"><label>Tell Us About Your Project *</label><textarea name="message" required placeholder="Describe what you're looking to build…"></textarea></div>
+            <button type="submit" class="form-submit" id="submitBtn">Send Enquiry</button>
+          </form>
+        </div>
+        <div class="form-success" id="formSuccess">
+          <p>Thank you — we'll be in touch shortly!</p>
+          <p style="font-size:0.82rem;color:var(--mid);margin-top:0.5rem;font-family:'Inter',sans-serif;font-style:normal;">We typically respond within 1 business day.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-main">
+      <div class="footer-brand">
+        <div class="footer-logo-wrap">
+          <div class="footer-logo-mark">FM</div>
+          <div class="footer-logo-text">
+            <span>FM Build</span>
+            <span>Building Your Dreams</span>
+          </div>
+        </div>
+        <p class="footer-desc">FM Build is a New Zealand building company specialising in new homes, retaining walls and outdoor living spaces. Quality craftsmanship on every project.</p>
+      </div>
+      <div class="fcol">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">New Builds</a></li>
+          <li><a href="#services">Retaining Walls</a></li>
+          <li><a href="#services">Outdoor Areas</a></li>
+          <li><a href="#contact">Free Quote</a></li>
+        </ul>
+      </div>
+      <div class="fcol">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="review.html">Leave a Review</a></li>
+          <li><a href="https://fmbuild.co.nz" target="_blank">fmbuild.co.nz</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-bottom-inner">
+        <p>&copy; 2026 FM Build. All rights reserved.</p>
+        <p>New Zealand &nbsp;·&nbsp; <a href="https://fmbuild.co.nz" target="_blank">fmbuild.co.nz</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu
+    const hamburger = document.getElementById('hamburger');
+    const mobMenu = document.getElementById('mobMenu');
+    const mobClose = document.getElementById('mobClose');
+    hamburger.addEventListener('click', () => mobMenu.classList.add('open'));
+    mobClose.addEventListener('click', () => mobMenu.classList.remove('open'));
+    function closeMob() { mobMenu.classList.remove('open'); }
+
+    // Scroll reveal
+    const revealEls = document.querySelectorAll('.reveal');
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    revealEls.forEach(el => obs.observe(el));
+
+    // Contact form AJAX
+    const form = document.getElementById('contactForm');
+    const formSuccess = document.getElementById('formSuccess');
+    const formInner = document.getElementById('formInner');
+    const submitBtn = document.getElementById('submitBtn');
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      submitBtn.textContent = 'Sending…'; submitBtn.disabled = true;
+      const body = {};
+      new FormData(form).forEach((v, k) => body[k] = v);
+      try {
+        await fetch('https://api.staticforms.xyz/submit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+        formInner.style.display = 'none'; formSuccess.style.display = 'block';
+      } catch {
+        submitBtn.textContent = 'Send Enquiry'; submitBtn.disabled = false;
+        alert('Something went wrong — please try again.');
+      }
+    });
+  </script>
+</body>
+</html>
